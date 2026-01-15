@@ -1,0 +1,1 @@
+open -u 'https://fb90025.eu-west-3.aws.snowflakecomputing.com/oauth/authorize?client_id=<your_client_id>&redirect_uri=http%3A%2F%2Flocalhost%3A8000&response_type=code&scope=session%3Arole%3AMY_APP_ROLE'
