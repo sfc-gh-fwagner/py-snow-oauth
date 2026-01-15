@@ -1,9 +1,4 @@
--- =====================================================
--- SERVICE USER SETUP FOR NON-INTERACTIVE PAT AUTHENTICATION
--- =====================================================
-
 create or replace role my_app_role;
-grant role accountadmin to role my_app_role;
 grant role my_app_role to user <your_user>;
 
 
