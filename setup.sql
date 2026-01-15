@@ -4,7 +4,7 @@ grant role my_app_role to user <your_user>;
 
 create or replace transient database oauth_test_db;
 
--- Step 2: Create network rule (REQUIRED for service users to use PAT)
+-- Step 2: Create network rule
 CREATE OR REPLACE NETWORK RULE my_service_network_rule
     MODE = INGRESS
     TYPE = IPV4
@@ -17,21 +17,13 @@ CREATE OR REPLACE NETWORK POLICY my_service_network_policy
 -- Step 4: Create authentication policy for PAT (optional, for fine-tuning)
 CREATE OR REPLACE AUTHENTICATION POLICY my_service_auth_policy
     AUTHENTICATION_METHODS = ('ALL')
-    PAT_POLICY = (
-        NETWORK_POLICY_EVALUATION = NOT_ENFORCED,
-        MAX_EXPIRY_IN_DAYS = 365,
-        DEFAULT_EXPIRY_IN_DAYS = 30
-    )
     COMMENT = 'Auth policy for service user access';
 
 -- Step 5: Apply network policy to service user
-ALTER USER fwagner SET NETWORK_POLICY = my_service_network_policy;
+ALTER USER <your_user> SET NETWORK_POLICY = my_service_network_policy;
 
 -- Step 6: Apply authentication policy to service user
-ALTER USER fwagner SET AUTHENTICATION POLICY my_service_auth_policy;
-
--- Step 7: Grant role to service user (must match ROLE_RESTRICTION in PAT)
-GRANT ROLE my_app_role TO USER my_service_user;
+ALTER USER <your_user> SET AUTHENTICATION POLICY my_service_auth_policy;
 
 
 -- =====================================================
